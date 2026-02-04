@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreelanceFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>FreelanceFlow AI</h1>
+      <span class="version" id="version">v1.0.0</span>
+    </header>
+
+    <!-- Backend Selector -->
+    <div class="backend-selector">
+      <button class="backend-btn" id="btn-ollama" data-backend="ollama">
+        <div class="backend-icon">
+          <!-- Computer/Server Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <span class="backend-name">Ollama</span>
+        <span class="backend-tag">Free & Local</span>
+      </button>
+      <button class="backend-btn" id="btn-openai" data-backend="openai">
+        <div class="backend-icon">
+          <!-- Cloud Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+          </svg>
+        </div>
+        <span class="backend-name">OpenAI</span>
+        <span class="backend-tag">Cloud API</span>
+      </button>
+    </div>
+
+    <!-- Status Section -->
+    <div class="status-section">
+      <div class="status-indicator" id="status-indicator">
+        <div class="status-dot"></div>
+        <span class="status-text">Checking connection...</span>
+      </div>
+      <div class="model-info" id="model-info"></div>
+    </div>
+
+    <!-- Ollama Not Connected Warning -->
+    <div class="info-section" id="ollama-not-connected" style="display: none;">
+      <div class="warning-box">
+        <strong>Ollama Not Detected</strong>
+        <p>Please make sure Ollama is running on your computer.</p>
+        <ol>
+          <li>Download from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a></li>
+          <li>Run: <code>ollama pull phi3</code></li>
+        </ol>
+        <button class="btn btn-primary btn-full" id="retry-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>
+          </svg>
+          Retry Connection
+        </button>
+      </div>
+    </div>
+
+    <!-- OpenAI Configuration -->
+    <div class="info-section" id="openai-config" style="display: none;">
+      <div class="api-key-section">
+        <label for="api-key-input">OpenAI API Key</label>
+        <div class="api-key-row">
+          <input type="password" id="api-key-input" placeholder="sk-..." class="api-key-input" autocomplete="off">
+          <button class="btn btn-secondary btn-small" id="toggle-key" aria-label="Toggle API key visibility">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn btn-primary btn-full" id="save-api-key">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save API Key
+        </button>
+        <p class="help-text">Get your key from <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Dashboard</a></p>
+      </div>
+    </div>
+
+    <!-- Connected Success Message -->
+    <div class="info-section" id="connected-info" style="display: none;">
+      <div class="success-box">
+        <strong>Ready to Enhance!</strong>
+        <p>Visit Fiverr, Upwork, or LinkedIn and start typing.</p>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>E</kbd> to enhance your message.</p>
+      </div>
+    </div>
+
+    <!-- Quick Settings -->
+    <div class="quick-settings">
+      <h3>Quick Settings</h3>
+
+      <div class="setting-row">
+        <label for="default-profile">Service Profile</label>
+        <select id="default-profile" class="setting-select">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="default-tone">Message Tone</label>
+        <select id="default-tone" class="setting-select">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly & Warm</option>
+          <option value="business">Business Developer</option>
+          <option value="calm">Calm & Reassuring</option>
+          <option value="upselling">Subtle Upselling</option>
+          <option value="curious">Question-Focused</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Platform Toggles -->
+    <div class="platform-toggles">
+      <h3>Platforms</h3>
+
+      <div class="platform-toggle-item" data-platform="fiverr">
+        <div class="platform-toggle-info">
+          <span class="platform-toggle-name">Fiverr</span>
+          <span class="platform-toggle-url">fiverr.com</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked data-platform="fiverr">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="platform-toggle-item" data-platform="upwork">
+        <div class="platform-toggle-info">
+          <span class="platform-toggle-name">Upwork</span>
+          <span class="platform-toggle-url">upwork.com</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked data-platform="upwork">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="platform-toggle-item" data-platform="linkedin">
+        <div class="platform-toggle-info">
+          <span class="platform-toggle-name">LinkedIn</span>
+          <span class="platform-toggle-url">linkedin.com</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked data-platform="linkedin">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="platform-toggle-item" data-platform="gmail">
+        <div class="platform-toggle-info">
+          <span class="platform-toggle-name">Gmail</span>
+          <span class="platform-toggle-url">mail.google.com</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked data-platform="gmail">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <a href="#" id="open-settings">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px;">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Full Settings
+      </a>
+      <span class="separator">•</span>
+      <a href="https://github.com/freelanceflow-ai" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreelanceFlow AI Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel-container">
+    <header class="sp-header">
+      <h1>FreelanceFlow AI</h1>
+      <span class="subtitle">Settings & Configuration</span>
+    </header>
+
+    <!-- Backend Configuration -->
+    <section class="sp-section">
+      <h2>AI Backend</h2>
+
+      <div class="backend-cards">
+        <div class="backend-card" id="card-ollama" data-backend="ollama">
+          <div class="backend-card-header">
+            <div class="backend-icon">
+              <!-- Computer/Server Icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="backend-info">
+              <span class="backend-title">Ollama (Local)</span>
+              <span class="backend-desc">Free, private, runs on your computer</span>
+            </div>
+            <div class="backend-radio"></div>
+          </div>
+          <div class="backend-card-body" id="ollama-settings">
+            <div class="status-row">
+              <span>Status</span>
+              <span class="status-badge" id="ollama-status-badge">Checking...</span>
+            </div>
+            <div class="form-group">
+              <label>Model</label>
+              <select id="ollama-model-select" class="full-select">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary btn-small" id="refresh-ollama">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>
+              </svg>
+              Refresh Connection
+            </button>
+          </div>
+        </div>
+
+        <div class="backend-card" id="card-openai" data-backend="openai">
+          <div class="backend-card-header">
+            <div class="backend-icon">
+              <!-- Cloud Icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+              </svg>
+            </div>
+            <div class="backend-info">
+              <span class="backend-title">OpenAI API</span>
+              <span class="backend-desc">Cloud-based, requires API key</span>
+            </div>
+            <div class="backend-radio"></div>
+          </div>
+          <div class="backend-card-body" id="openai-settings">
+            <div class="status-row">
+              <span>Status</span>
+              <span class="status-badge" id="openai-status-badge">Not Configured</span>
+            </div>
+            <div class="form-group">
+              <label>API Key</label>
+              <div class="input-row">
+                <input type="password" id="openai-api-key" placeholder="sk-..." class="full-input">
+                <button class="btn-icon" id="toggle-api-key" aria-label="Toggle API key visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Model</label>
+              <select id="openai-model-select" class="full-select">
+                <option value="gpt-4o-mini">GPT-4o Mini (Recommended)</option>
+                <option value="gpt-4o">GPT-4o (Most Capable)</option>
+                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Budget)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-small btn-full" id="save-openai-key">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Save API Key
+            </button>
+            <p class="help-text">Get your key: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Dashboard</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Profiles -->
+    <section class="sp-section">
+      <h2>Service Profiles</h2>
+      <p class="section-description">Create profiles for your freelance services to get tailored enhancements.</p>
+
+      <div class="profile-list" id="profile-list">
+        <!-- Profiles loaded dynamically -->
+      </div>
+
+      <button class="btn btn-secondary btn-full" id="add-profile-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add New Profile
+      </button>
+    </section>
+
+    <!-- Profile Editor Modal -->
+    <div class="modal" id="profile-modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Edit Profile</h3>
+          <button class="modal-close" id="modal-close" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="profile-form">
+            <input type="hidden" id="profile-id">
+
+            <div class="form-group">
+              <label for="profile-name">Service Name *</label>
+              <input type="text" id="profile-name" required placeholder="e.g., Web Development">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-description">Description</label>
+              <textarea id="profile-description" rows="2" placeholder="Brief description of your service"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-skills">Skills (comma-separated)</label>
+              <input type="text" id="profile-skills" placeholder="React, Node.js, WordPress">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-value">Unique Value Proposition</label>
+              <input type="text" id="profile-value" placeholder="What makes you stand out?">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-upsells">Upsell Services (comma-separated)</label>
+              <input type="text" id="profile-upsells" placeholder="SEO, Hosting, Maintenance">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-questions">Qualifying Questions (one per line)</label>
+              <textarea id="profile-questions" rows="3" placeholder="What platform are you using?&#10;Do you have a design ready?"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-hooks">Value Hooks (one per line)</label>
+              <textarea id="profile-hooks" rows="3" placeholder="I specialize in fast, responsive websites&#10;My clients see 40% faster load times"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-profile">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Save Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Enhancement -->
+    <section class="sp-section">
+      <h2>Test Enhancement</h2>
+      <p class="section-description">Test your settings with a sample message.</p>
+
+      <div class="test-area">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="test-profile">Profile</label>
+            <select id="test-profile" class="full-select"></select>
+          </div>
+          <div class="form-group flex-1">
+            <label for="test-tone">Tone</label>
+            <select id="test-tone" class="full-select">
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly & Warm</option>
+              <option value="business">Business Developer</option>
+              <option value="calm">Calm & Reassuring</option>
+              <option value="upselling">Subtle Upselling</option>
+              <option value="curious">Question-Focused</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="test-input">Original Message</label>
+          <textarea id="test-input" rows="3" placeholder="Type a sample message to enhance..."></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="test-enhance">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          Test Enhancement
+        </button>
+
+        <div class="form-group" id="test-output-group" style="display: none;">
+          <label>Enhanced Message <span class="output-meta" id="output-meta"></span></label>
+          <div class="test-output" id="test-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sp-footer">
+      <p>FreelanceFlow AI v<span id="sp-version">1.0.0</span></p>
+      <p>100% Free Extension - Your data stays private</p>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
