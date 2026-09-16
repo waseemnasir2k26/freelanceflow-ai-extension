@@ -2,6 +2,10 @@
 
 **Free AI-powered message enhancement for freelancers** - runs 100% locally with Ollama. No API costs, no subscriptions, no cloud dependency.
 
+## Status
+
+Last reviewed: September 2026 · release v2026.09
+
 ## Features
 
 - Real-time message enhancement on Fiverr, Upwork, LinkedIn, Facebook, and Gmail
