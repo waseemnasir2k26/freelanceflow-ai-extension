@@ -4,7 +4,7 @@
 
 ## Status
 
-Last reviewed: September 2026 · release v2026.09
+Last reviewed: October 2026 · release v2026.10
 
 ## Features
 
@@ -174,9 +174,18 @@ MIT License - Free to use, modify, and distribute.
 
 ## Support
 
-- Report issues on [GitHub](https://github.com/freelanceflow-ai/extension/issues)
+- Report issues on [GitHub](https://github.com/waseemnasir2k26/freelanceflow-ai-extension/issues)
 - Join our community discussions
 
 ---
 
 Built with love for freelancers everywhere. No API costs. No subscriptions. Just better messages.
+
+
+## Work with SkynetLabs
+
+Built by [Waseem Nasir](https://www.skynetjoe.com/?utm_source=github&utm_medium=readme&utm_campaign=freelanceflow-ai-extension) at SkynetLabs — n8n + AI automation for small businesses.
+
+- Hire on Fiverr: https://www.fiverr.com/agencies/skynetjoellc
+- Hire on Upwork: https://www.upwork.com/freelancers/muhammadwaseemnasir
+- Book a free call: https://calendly.com/skynetlabs/schedule-a-free-consultation
